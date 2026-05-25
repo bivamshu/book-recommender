@@ -1,0 +1,10 @@
+# Virtual Environments
+.venv/
+venv/
+__pycache__/
+
+# Data & Models
+data/
+models/
+*.pkl
+*.csv
