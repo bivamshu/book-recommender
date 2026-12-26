@@ -1,0 +1,243 @@
+.reader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.reader-stage {
+  flex: 1;
+  min-height: 0;
+  margin: 1rem 0 2rem;
+  overflow: hidden;
+}
+
+.reader-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.reader-foot {
+  position: absolute;
+  inset: auto 1rem calc(0.4rem + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.75rem;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.reader-foot span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reader-bar,
+.reader-panel,
+.reader-sheet {
+  position: absolute;
+  background: var(--surface);
+  color: var(--text);
+  border: 0 solid var(--line);
+}
+
+.reader-top {
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: calc(0.4rem + env(safe-area-inset-top)) 0.5rem 0.4rem;
+  border-bottom-width: 1px;
+}
+
+.reader-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reader-bottom {
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+  padding: 0.75rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+  border-top-width: 1px;
+}
+
+.reader-slider {
+  display: grid;
+  width: min(100%, 45rem);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.reader-slider input {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.reader-tools {
+  display: flex;
+  justify-content: space-around;
+  width: min(100%, 30rem);
+}
+
+.tool {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  min-width: 3.5rem;
+  border: 0;
+  background: none;
+  font-size: 0.75rem;
+}
+
+.reader-panel {
+  inset: 0 0 0 auto;
+  width: min(100%, 24rem);
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-left-width: 1px;
+}
+
+.panel-close {
+  float: right;
+}
+
+.panel-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.panel-list button {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.panel-list button[aria-current="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.stepper > span {
+  flex: 1;
+}
+
+.stepper output {
+  min-width: 3.5rem;
+  text-align: center;
+}
+
+.reader-sheet {
+  inset: auto 0 0;
+  max-width: 40rem;
+  max-height: 60vh;
+  margin: 0 auto;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-width: 1px;
+  border-radius: 12px 12px 0 0;
+}
+
+.reader-sheet blockquote {
+  margin: 0 0 0.75rem;
+}
+
+.colors {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-right: auto;
+}
+
+.color {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.color[aria-pressed="true"] {
+  background-clip: padding-box;
+  border: 3px solid var(--text);
+}
+
+.clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.definition ul {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.2rem;
+}
+
+.pdf-scroller {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.pdf-page {
+  position: relative;
+  flex: none;
+  margin: auto;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 15%);
+}
+
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pdf-dark canvas {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+.pdf-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pdf-marks div {
+  position: absolute;
+  opacity: 0.4;
+}
+
+/* A message must never swallow a tap meant for the page. */
+.reader-toast {
+  pointer-events: none;
+}

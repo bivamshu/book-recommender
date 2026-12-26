@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import mimetypes
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
@@ -17,6 +18,17 @@ from .sync import Writer
 
 log = logging.getLogger("booktracker")
 MOON_INTERVAL = 600
+
+# Windows takes file types from the registry, where other programs can change them.
+# Browsers refuse to run a script with the wrong type.
+for extension, media_type in {
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".css": "text/css",
+    ".wasm": "application/wasm",
+    ".webmanifest": "application/manifest+json",
+}.items():
+    mimetypes.add_type(media_type, extension)
 
 # Scripts may only come from this server, so a script hidden in an EPUB can't run.
 CONTENT_POLICY = "; ".join(
