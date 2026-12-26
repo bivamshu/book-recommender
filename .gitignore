@@ -19,3 +19,6 @@ frontend/dist/
 *.db-shm
 *.pkl
 *.csv
+
+# Copied from node_modules by the build
+frontend/public/pdfjs/
