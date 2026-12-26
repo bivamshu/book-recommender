@@ -18,6 +18,7 @@ import {
   type Selected,
   type Settings,
 } from "./engine.ts";
+import { speechParts } from "./text.ts";
 import "pdfjs-dist/web/pdf_viewer.css";
 import "./reader.css";
 
@@ -227,11 +228,10 @@ function useReadAloud(engine: Engine | undefined) {
       const text = (await engine.visibleText()).trim();
       if (text && text === previous) break; // the last page
       previous = text;
-      // Browsers cut off long speeches, so say one sentence at a time.
-      for (const sentence of text.match(/[^.!?。！？]+[.!?。！？]*["'”’)]*\s*/g) ?? []) {
+      for (const part of speechParts(text)) {
         if (turn !== active.current) return;
         const finished = await new Promise<boolean>((resolve) => {
-          const speech = new SpeechSynthesisUtterance(sentence);
+          const speech = new SpeechSynthesisUtterance(part);
           speech.onend = () => resolve(true);
           speech.onerror = () => resolve(false);
           window.speechSynthesis.speak(speech);
@@ -500,7 +500,12 @@ export default function ReaderPage() {
   return (
     <div
       className="reader"
-      style={{ background: colors.background, color: colors.text }}
+      style={{
+        background: colors.background,
+        color: colors.text,
+        // The menus follow the page, so night reading has no bright bars.
+        colorScheme: settings.theme === "dark" ? "dark" : "light",
+      }}
       onClick={(event) => {
         // The margins are outside the book's own frame, but tapping them counts too.
         if (event.target !== event.currentTarget && event.target !== stage.current) return;

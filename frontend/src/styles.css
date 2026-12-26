@@ -456,6 +456,11 @@ h2 a {
   gap: 1rem;
 }
 
+.now > a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .now-title {
   color: inherit;
   font-size: 1.15rem;

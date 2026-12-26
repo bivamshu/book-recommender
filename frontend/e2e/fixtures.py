@@ -23,6 +23,9 @@ def chapter(number: int, rng: random.Random) -> str:
     ]
     if number == 1:
         paragraphs[1] = "<p>I must not fear. <i>Fear is the mind-killer.</i> Let it pass.</p>"
+    if number == 4:
+        # A second chapter in the same file, as many real books have.
+        paragraphs[15] = '<h1 id="late">Chapter 4b</h1>'
     if number == 3:
         paragraphs[12] = "<p>He said, “Don’t stop at the garden gate.”</p><p>Nobody answered.</p>"
     return (
@@ -41,6 +44,9 @@ def make_epub(path: Path) -> None:
     )
     spine = "".join(f'<itemref idref="c{n}"/>' for n in numbers)
     links = "".join(f'<li><a href="../text/c{n}.xhtml">Chapter {n}</a></li>' for n in numbers)
+    links = links.replace(
+        '<li><a href="../text/c5', '<li><a href="../text/c4.xhtml#late">Chapter 4b</a></li><li><a href="../text/c5'
+    )
     with zipfile.ZipFile(path, "w") as book:
         book.writestr("mimetype", "application/epub+zip")
         book.writestr(

@@ -22,7 +22,7 @@ function Result({ result }: { result: LookupResult }) {
 
   return (
     <li className="result">
-      <Cover url={result.cover_url} title={result.title} />
+      <Cover urls={[result.cover_url]} title={result.title} />
       <div>
         <strong>{result.title}</strong>
         <div className="muted">

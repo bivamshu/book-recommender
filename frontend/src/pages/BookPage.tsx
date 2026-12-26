@@ -351,9 +351,9 @@ function Details({ book }: Props) {
 }
 
 function Similar({ book }: Props) {
-  // The computer may only learn about a new book at the next sync.
-  const { lastSync } = useSyncState();
-  const { data } = useLoad(() => remote.similar(book.id), `${book.id} ${lastSync !== null}`);
+  // The computer may only learn about a new book at the next sync, so ask again after it.
+  const sent = useSyncState().waiting === 0;
+  const { data } = useLoad(() => remote.similar(book.id), `${book.id} ${sent}`);
   if (!data?.items.length) return null;
   return (
     <section>

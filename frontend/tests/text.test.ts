@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { excerpt, findAll } from "../src/reader/text.ts";
+import { excerpt, findAll, speechParts } from "../src/reader/text.ts";
 
 const found = (text: string, quote: string, spaces: "keep" | "drop" = "drop") =>
   findAll(text, quote, spaces).map(({ start, end }) => text.slice(start, end));
@@ -36,4 +36,13 @@ test("excerpts show where they were cut", () => {
   const [match] = findAll(text, "needle", "keep");
   assert.match(excerpt(text, match!), /^….*needle.*…$/);
   assert.equal(excerpt("a needle", findAll("a needle", "needle", "keep")[0]!), "a needle");
+});
+
+test("speech keeps all the words, in pieces of a sensible length", () => {
+  const text = "“My dear,” said Mrs. Bennet. “Is it let?” ".repeat(20);
+  const parts = speechParts(text);
+  assert.equal(parts.join(" ").replace(/\s+/g, " "), text.trim());
+  assert.ok(parts.length > 3 && parts.every((part) => part.length < 260));
+  assert.deepEqual(speechParts("no full stop"), ["no full stop"]);
+  assert.deepEqual(speechParts(" \n "), []);
 });

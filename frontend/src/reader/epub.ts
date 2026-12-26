@@ -81,12 +81,27 @@ export async function openEpub(
     }
   })((await book.loaded.navigation).toc, 0);
 
+  const tocSections = toc.map((item) => book.spine.get(item.target.split("#")[0])?.index ?? -1);
+
+  /** The last contents entry that begins on or before the page on screen. */
   function chapterAt(index: number): string | null {
+    const shown = (rendition.getContents() as unknown as Contents[]).find(
+      (contents) => contents.sectionIndex === index,
+    );
+    const edge = container.getBoundingClientRect().right;
     let label: string | null = null;
-    for (const item of toc) {
-      const section = book.spine.get(item.target.split("#")[0]);
-      if (section && section.index <= index) label = item.label;
-    }
+    toc.forEach((item, position) => {
+      const section = tocSections[position]!;
+      if (section < 0 || section > index) return;
+      const fragment = item.target.split("#")[1];
+      if (section === index && fragment && shown) {
+        // Many books keep several chapters in one file, so look at where each starts.
+        const heading = shown.document.getElementById(decodeURIComponent(fragment));
+        const frame = shown.document.defaultView?.frameElement?.getBoundingClientRect();
+        if (heading && frame && heading.getBoundingClientRect().left + frame.left >= edge) return;
+      }
+      label = item.label;
+    });
     return label;
   }
 

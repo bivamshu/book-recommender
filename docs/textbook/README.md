@@ -1,28 +1,21 @@
-# Building a Personal Book Tracker
+# Building a Personal Book App
 
-A textbook for this repository. It assumes you know basic Python and have seen some JavaScript.
-It does not assume you have built a full web app.
-
-**Part I: the tracker (built).** Every example is code in this repo. Read with the file open.
+A textbook for this repository. It assumes you know basic Python and have seen some JavaScript. It
+doesn't assume you've built a web app, a sync system or a recommender.
 
 1. [The whole system](01-the-whole-system.md)
-2. [The API](02-the-api.md)
-3. [The data model](03-the-data-model.md)
-4. [Migrations](04-migrations.md)
+2. [Records: storing the library](02-records.md)
+3. [The server](03-the-server.md)
+4. [Sync](04-sync.md)
 5. [Rules and reading history](05-rules-and-history.md)
 6. [Importing messy data](06-importing.md)
-7. [The frontend](07-the-frontend.md)
-8. [Testing](08-testing.md)
+7. [The app on each device](07-the-app.md)
+8. [The reader](08-the-reader.md)
+9. [The recommender](09-the-recommender.md)
+10. [Testing](10-testing.md)
 
-**Part II: what comes next (planned).** These chapters are designs. Expect details to change
-once they meet real files, and update the chapter when they do.
+Read with the code open. Every chapter ends with exercises: do them on a branch
+(`git switch -c ch4`) so you can throw the work away. Ones marked **keep** are real improvements.
 
-9. [Moon+ Reader notes](09-moon-reader.md)
-10. [The EPUB and PDF reader](10-the-reader.md)
-11. [The recommender](11-the-recommender.md)
-
-## How to use it
-
-Set the app up from the [main README](../../README.md), then add three books before chapter 1.
-Each chapter ends with exercises. Do them on a branch (`git switch -c ch3-exercises`) so you can
-throw the work away. The ones marked **keep** are real improvements worth merging.
+If you only read one chapter, read 4. It's the heart of the app, and the ideas apply to anything
+that has to work on two devices.

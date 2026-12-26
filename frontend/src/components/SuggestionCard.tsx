@@ -10,7 +10,7 @@ export function SuggestionCard({ item, dismissable }: { item: Suggestion; dismis
 
   return (
     <article className="suggestion">
-      <Cover url={item.cover_url} title={item.title} />
+      <Cover urls={[item.cover_url]} title={item.title} />
       <strong className="book-title">{item.title}</strong>
       <span className="muted">
         {item.authors[0]}

@@ -148,6 +148,14 @@ async function syncPart() {
     await pause(400);
     assert.ok((await percent(laptop)) > middle);
   });
+  await step("the chapter name is right when chapters share a file", laptop, async () => {
+    for (const name of ["Chapter 4", "Chapter 4b"]) {
+      await laptop.mouse.click(640, 400);
+      await laptop.getByRole("button", { name: "Contents" }).click();
+      await laptop.locator(".panel-list").getByText(name, { exact: true }).click();
+      await laptop.locator(".reader-foot span").first().getByText(name, { exact: true }).waitFor();
+    }
+  });
   await step("contents jump to a chapter", laptop, async () => {
     await laptop.mouse.click(640, 400);
     await laptop.getByRole("button", { name: "Contents" }).click();

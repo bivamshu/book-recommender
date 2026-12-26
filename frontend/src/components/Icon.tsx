@@ -12,8 +12,7 @@ const PATHS = {
   library: "M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z",
   discover: "M12 21a9 9 0 100-18 9 9 0 000 18zM15.5 8.5l-2 5-5 2 2-5z",
   stats: "M5 20v-7M12 20V5M19 20v-11",
-  settings:
-    "M12 15a3 3 0 100-6 3 3 0 000 6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2",
+  settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 100-4 2 2 0 000 4zM8 19a2 2 0 100-4 2 2 0 000 4z",
 } as const;
 
 export type IconName = keyof typeof PATHS;

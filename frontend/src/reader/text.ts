@@ -115,3 +115,21 @@ export class DocumentText {
     return range;
   }
 }
+
+/**
+ * Split text for reading aloud. Browsers cut long speeches off, but a pause at
+ * every full stop would break up "Mrs. Bennet", so short sentences are joined.
+ */
+export function speechParts(text: string, enough = 160): string[] {
+  const parts: string[] = [];
+  let part = "";
+  for (const sentence of text.match(/[^.!?。！？\n]*[.!?。！？\n]*["'”’)]*\s*/g) ?? []) {
+    part += sentence;
+    if (part.length >= enough) {
+      parts.push(part.trim());
+      part = "";
+    }
+  }
+  if (part.trim()) parts.push(part.trim());
+  return parts.filter(Boolean);
+}
