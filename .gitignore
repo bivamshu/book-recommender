@@ -1,10 +1,21 @@
-# Virtual Environments
+# Python
 .venv/
 venv/
 __pycache__/
+*.egg-info/
+.pytest_cache/
 
-# Data & Models
-data/
-models/
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Private library data and trained models. The leading slash anchors these to
+# the repo root, so source folders called data/ or models/ are still tracked.
+/data/
+/models/
+*.db
+*.db-wal
+*.db-shm
 *.pkl
 *.csv
